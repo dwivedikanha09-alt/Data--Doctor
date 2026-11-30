@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error-container": "#ffdad6", "surface": "#0b1326", "surface-container-low": "#131b2e", "tertiary-fixed": "#ffdcc5", "surface-variant": "#2d3449", "outline": "#908fa0", "on-secondary-fixed-variant": "#004395", "on-primary-fixed-variant": "#2f2ebe", "on-secondary-container": "#e6ecff", "inverse-surface": "#dae2fd", "secondary-container": "#0566d9", "tertiary-fixed-dim": "#ffb783", "surface-container-high": "#222a3d", "primary-fixed-dim": "#c0c1ff", "secondary-fixed": "#d8e2ff", "secondary": "#adc6ff", "tertiary-container": "#d97721", "surface-container": "#171f33", "surface-container-highest": "#2d3449", "primary-fixed": "#e1e0ff", "inverse-primary": "#494bd6", "on-tertiary": "#4f2500", "on-primary-container": "#0d0096", "on-tertiary-container": "#452000", "surface-dim": "#0b1326", "error": "#ffb4ab", "on-surface-variant": "#c7c4d7", "on-tertiary-fixed": "#301400", "surface-bright": "#31394d", "on-secondary": "#002e6a", "on-error": "#690005", "on-surface": "#dae2fd", "on-secondary-fixed": "#001a42", "primary": "#c0c1ff", "on-tertiary-fixed-variant": "#703700", "primary-container": "#8083ff", "error-container": "#93000a", "on-primary": "#1000a9", "background": "#0b1326", "surface-tint": "#c0c1ff", "inverse-on-surface": "#283044", "tertiary": "#ffb783", "surface-container-lowest": "#060e20", "on-background": "#dae2fd", "outline-variant": "#464554", "on-primary-fixed": "#07006c", "secondary-fixed-dim": "#adc6ff" }, borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" }, spacing: { gutter: "1rem", "space-lg": "1.5rem", "space-xl": "2rem", margin: "1.5rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-md": "1rem" }, fontFamily: { "body-lg": ["Inter"], "headline-sm": ["Inter"], "body-md": ["Inter"], "headline-lg": ["Inter"], "label-md": ["JetBrains Mono"], "headline-md": ["Inter"], "body-sm": ["Inter"], "data-cell": ["JetBrains Mono"] }, fontSize: { "body-lg": ["15px", { lineHeight: "24px", fontWeight: "400" }], "headline-sm": ["16px", { lineHeight: "24px", fontWeight: "600" }], "body-md": ["13px", { lineHeight: "20px", fontWeight: "400" }], "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "600" }], "label-md": ["11px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500" }], "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "data-cell": ["12px", { lineHeight: "18px", fontWeight: "400" }] } } } }</script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-gutter flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container"><span class="material-symbols-outlined text-[20px]">table_chart</span></div><span class="font-headline-sm text-on-surface">DataCleanse</span></div><nav class="hidden md:flex items-center gap-space-sm bg-surface-container-low p-space-xs rounded-xl" data-active-classes="bg-surface-container-high text-on-surface font-semibold shadow-sm"><a class="px-space-md py-space-sm rounded-lg text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="editor" href="#">Editor</a><a aria-current="page" class="px-space-md py-space-sm rounded-lg transition-colors bg-surface-container-high text-on-surface font-semibold shadow-sm" data-path="transformations" href="#">Transformations</a><a class="px-space-md py-space-sm rounded-lg text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="history" href="#">History</a></nav><div class="flex items-center gap-space-md"><button class="px-space-md py-space-sm rounded-xl bg-secondary-container text-on-secondary-container text-body-md font-semibold hover:opacity-90 transition-opacity flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">upload</span>Import CSV</button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full max-w-7xl mx-auto px-gutter py-space-xl gap-space-xl">
+<!-- Top Section: Header & Quick Preset Library -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm text-primary font-label-md">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+        DATA TRANSFORMATION ENGINE
+      </div>
+<h1 class="font-headline-lg text-on-surface">Pipeline &amp; Recipe Manager</h1>
+<p class="text-body-md text-on-surface-variant max-w-xl">
+        Construct, test, and deploy deterministic cleaning pipelines. Chain multiple operations with zero-copy row processing.
+      </p>
+</div>
+<div class="flex items-center gap-space-md">
+<button class="px-space-md py-space-sm rounded-xl bg-surface-container-high text-on-surface text-body-md font-semibold hover:bg-surface-bright transition-colors flex items-center gap-space-xs" onclick="openPresetModal()">
+<span class="material-symbols-outlined text-[18px]">library_books</span>
+        Preset Library
+      </button>
+<button class="px-space-md py-space-sm rounded-xl bg-primary-container text-on-primary-container text-body-md font-semibold hover:opacity-90 transition-opacity flex items-center gap-space-xs shadow-sm" onclick="runPipelineSimulation()">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+        Run Pipeline (4 Ops)
+      </button>
+</div>
+</div>
+<!-- Bento Grid: Preset Bar / Quick Triggers -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="cursor-pointer bg-surface-container hover:bg-surface-container-high transition-all p-space-lg rounded-xl flex flex-col justify-between group" onclick="applyPreset('customer')">
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">group</span>
+</div>
+<span class="text-label-md text-secondary px-space-xs py-0.5 rounded bg-surface-container-low">Popular</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-on-surface group-hover:text-primary transition-colors">Clean Customer Export</h3>
+<p class="text-body-sm text-on-surface-variant mt-1">Trims whitespace, standardizes email domains, removes duplicate user_id records.</p>
+</div>
+</div>
+<div class="cursor-pointer bg-surface-container hover:bg-surface-container-high transition-all p-space-lg rounded-xl flex flex-col justify-between group" onclick="applyPreset('financial')">
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+<span class="text-label-md text-tertiary px-space-xs py-0.5 rounded bg-surface-container-low">Strict</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-on-surface group-hover:text-primary transition-colors">Financial Sanitize</h3>
+<p class="text-body-sm text-on-surface-variant mt-1">Removes currency symbols, converts strings to decimal, filters out-of-bound outliers.</p>
+</div>
+</div>
+<div class="cursor-pointer bg-surface-container hover:bg-surface-container-high transition-all p-space-lg rounded-xl flex flex-col justify-between group" onclick="applyPreset('dates')">
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<span class="text-label-md text-on-surface-variant px-space-xs py-0.5 rounded bg-surface-container-low">Standard</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-on-surface group-hover:text-primary transition-colors">ISO Date Normalizer</h3>
+<p class="text-body-sm text-on-surface-variant mt-1">Converts mixed datetime formats to strict YYYY-MM-DD UTC timestamps.</p>
+</div>
+</div>
+</div>
+<!-- Main Workspace: Split View (Active Pipeline vs. Recipe Builder) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Active Pipeline Operations (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm border-b border-outline-variant/20">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">format_list_numbered</span>
+<h2 class="font-headline-sm text-on-surface">Active Pipeline Sequence</h2>
+</div>
+<span class="text-body-sm font-data-cell text-on-surface-variant bg-surface-container-low px-space-xs py-0.5 rounded">4 steps active</span>
+</div>
+<!-- Pipeline Steps Container -->
+<div class="flex flex-col gap-space-sm" id="pipeline-list">
+<!-- Step 1 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-center justify-between gap-space-md hover:bg-surface-container-high transition-all group">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center font-data-cell text-on-surface-variant text-xs">1</div>
+<div class="min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-on-surface text-sm">Regex Replacement</span>
+<span class="text-[10px] font-data-cell bg-secondary-container/40 text-secondary px-1.5 py-0.5 rounded">col: email</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate">Pattern: <code class="text-primary font-data-cell">/[^a-zA-Z0-9@._-]</code> → Replace with: <code class="text-primary font-data-cell">""</code></p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs opacity-80 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-surface text-on-surface-variant hover:text-on-surface" onclick="moveStep(1, 'up')"><span class="material-symbols-outlined text-[16px]">arrow_upward</span></button>
+<button class="p-1.5 rounded hover:bg-surface text-on-surface-variant hover:text-on-surface" onclick="moveStep(1, 'down')"><span class="material-symbols-outlined text-[16px]">arrow_downward</span></button>
+<button class="p-1.5 rounded hover:bg-surface text-error hover:text-on-error-container" onclick="removeStep(1)"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-center justify-between gap-space-md hover:bg-surface-container-high transition-all group">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center font-data-cell text-on-surface-variant text-xs">2</div>
+<div class="min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-on-surface text-sm">Date Formatting</span>
+<span class="text-[10px] font-data-cell bg-secondary-container/40 text-secondary px-1.5 py-0.5 rounded">col: signup_date</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate">Target Format: <code class="text-primary font-data-cell">YYYY-MM-DD</code> (Strict UTC)</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs opacity-80 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-surface text-on-surface-variant hover:text-on-surface" onclick="moveStep(2, 'up')"><span class="material-symbols-outlined text-[16px]">arrow_upward</span></button>
+<button class="p-1.5 rounded hover:bg-surface text-on-surface-variant hover:text-on-surface" onclick="moveStep(2, 'down')"><span class="material-symbols-outlined text-[16px]">arrow_downward</span></button>
+<button class="p-1.5 rounded hover:bg-surface text-error hover:text-on-error-container" onclick="removeStep(2)"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-center justify-between gap-space-md hover:bg-surface-container-high transition-all group">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center font-data-cell text-on-surface-variant text-xs">3</div>
+<div class="min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-on-surface text-sm">Case Conversion</span>
+<span class="text-[10px] font-data-cell bg-secondary-container/40 text-secondary px-1.5 py-0.5 rounded">col: last_name</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate">Operation: <code class="text-primary font-data-cell">Capitalize First Letter</code></p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs opacity-80 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-surface text-on-surface-variant hover:text-on-surface" onclick="moveStep(3, 'up')"><span class="material-symbols-outlined text-[16px]">arrow_upward</span></button>
+<button class="p-1.5 rounded hover:bg-surface text-on-surface-variant hover:text-on-surface" onclick="moveStep(3, 'down')"><span class="material-symbols-outlined text-[16px]">arrow_downward</span></button>
+<button class="p-1.5 rounded hover:bg-surface text-error hover:text-on-error-container" onclick="removeStep(3)"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-center justify-between gap-space-md hover:bg-surface-container-high transition-all group">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center font-data-cell text-on-surface-variant text-xs">4</div>
+<div class="min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-on-surface text-sm">Outlier Removal</span>
+<span class="text-[10px] font-data-cell bg-tertiary-container/40 text-tertiary px-1.5 py-0.5 rounded">col: transaction_amt</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate">Method: <code class="text-primary font-data-cell">Z-Score &gt; 3.0 Standard Deviations</code></p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs opacity-80 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 rounded hover:bg-surface text-on-surface-variant hover:text-on-surface" onclick="moveStep(4, 'up')"><span class="material-symbols-outlined text-[16px]">arrow_upward</span></button>
+<button class="p-1.5 rounded hover:bg-surface text-on-surface-variant hover:text-on-surface" onclick="moveStep(4, 'down')"><span class="material-symbols-outlined text-[16px]">arrow_downward</span></button>
+<button class="p-1.5 rounded hover:bg-surface text-error hover:text-on-error-container" onclick="removeStep(4)"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Pipeline Stats / Actions Footer -->
+<div class="mt-space-sm pt-space-md border-t border-outline-variant/20 flex items-center justify-between text-body-sm text-on-surface-variant">
+<span>Estimated row throughput: ~45,000 rows/sec</span>
+<button class="text-error hover:underline flex items-center gap-1" onclick="clearPipeline()">
+<span class="material-symbols-outlined text-[14px]">restart_alt</span> Reset Pipeline
+        </button>
+</div>
+</div>
+<!-- Right Column: Recipe Builder / Configuration Form (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm border-b border-outline-variant/20">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<h2 class="font-headline-sm text-on-surface">Add / Configure Operation</h2>
+</div>
+</div>
+<form class="flex flex-col gap-space-md" id="recipe-builder-form" onsubmit="addOperation(event)">
+<!-- Target Field Selector -->
+<div class="flex flex-col gap-space-xs">
+<label class="text-body-sm font-semibold text-on-surface-variant">Target Column</label>
+<select class="bg-surface-container-low text-on-surface text-body-md rounded-xl px-space-md py-2.5 outline-none focus:ring-2 focus:ring-primary border-0" id="op-field">
+<option value="email">email (String)</option>
+<option value="signup_date">signup_date (Datetime)</option>
+<option value="last_name">last_name (String)</option>
+<option value="transaction_amt">transaction_amt (Float)</option>
+<option value="user_id">user_id (Integer)</option>
+</select>
+</div>
+<!-- Operation Type Selector -->
+<div class="flex flex-col gap-space-xs">
+<label class="text-body-sm font-semibold text-on-surface-variant">Operation Type</label>
+<select class="bg-surface-container-low text-on-surface text-body-md rounded-xl px-space-md py-2.5 outline-none focus:ring-2 focus:ring-primary border-0" id="op-type" onchange="updateOperationParameters()">
+<option value="regex">Regex Replacement</option>
+<option value="date">Date Formatting</option>
+<option value="case">Case Conversion</option>
+<option value="formula">Custom Formula</option>
+<option value="outlier">Outlier Removal</option>
+</select>
+</div>
+<!-- Dynamic Arguments Panel -->
+<div class="flex flex-col gap-space-sm p-space-md bg-surface-container-low rounded-xl" id="dynamic-args">
+<div class="flex flex-col gap-space-xs">
+<label class="text-body-sm text-on-surface-variant">Regex Pattern</label>
+<input class="bg-surface text-on-surface text-body-md font-data-cell rounded-lg px-space-md py-2 outline-none focus:ring-2 focus:ring-primary border-0" id="arg-pattern" type="text" value="[^a-zA-Z0-9@._-]"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="text-body-sm text-on-surface-variant">Replacement String</label>
+<input class="bg-surface text-on-surface text-body-md font-data-cell rounded-lg px-space-md py-2 outline-none focus:ring-2 focus:ring-primary border-0" id="arg-replacement" type="text" value=""/>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full py-3 rounded-xl bg-primary text-on-primary font-semibold text-body-md hover:opacity-90 transition-opacity flex items-center justify-center gap-space-xs mt-space-sm" type="submit">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+          Append Operation to Pipeline
+        </button>
+</form>
+</div>
+</div>
+<!-- Bottom Section: Live Transformation Preview Grid -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm border-b border-outline-variant/20">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">visibility</span>
+<h2 class="font-headline-sm text-on-surface">Sample Output Preview (First 5 Rows)</h2>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-body-sm text-on-surface-variant">Status: <span class="text-secondary font-semibold">Ready</span></span>
+</div>
+</div>
+<!-- Data Table Preview -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md">
+<th class="p-space-sm font-medium">user_id</th>
+<th class="p-space-sm font-medium">email (Cleaned)</th>
+<th class="p-space-sm font-medium">signup_date (Normalized)</th>
+<th class="p-space-sm font-medium">last_name (Capitalized)</th>
+<th class="p-space-sm font-medium">transaction_amt (Valid)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 font-data-cell text-body-sm text-on-surface">
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="p-space-sm text-on-surface-variant">1042</td>
+<td class="p-space-sm text-primary">sarah.connor@cyberdyne.io</td>
+<td class="p-space-sm">2024-03-15</td>
+<td class="p-space-sm">Connor</td>
+<td class="p-space-sm">1420.50</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="p-space-sm text-on-surface-variant">1043</td>
+<td class="p-space-sm text-primary">john.doe@matrix-net.com</td>
+<td class="p-space-sm">2024-03-16</td>
+<td class="p-space-sm">Doe</td>
+<td class="p-space-sm">85.00</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="p-space-sm text-on-surface-variant">1044</td>
+<td class="p-space-sm text-primary">neo@zion.org</td>
+<td class="p-space-sm">2024-03-18</td>
+<td class="p-space-sm">Anderson</td>
+<td class="p-space-sm">999.99</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="p-space-sm text-on-surface-variant">1045</td>
+<td class="p-space-sm text-primary">trinity@nebuchadnezzar.net</td>
+<td class="p-space-sm">2024-03-19</td>
+<td class="p-space-sm">Moss</td>
+<td class="p-space-sm">340.20</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Interactive JavaScript logic for dynamic recipe builder & pipeline management -->
+<script>
+    function updateOperationParameters() {
+      const type = document.getElementById('op-type').value;
+      const container = document.getElementById('dynamic-args');
+      
+      let html = '';
+      if (type === 'regex') {
+        html = `
+          <div class="flex flex-col gap-space-xs">
+            <label class="text-body-sm text-on-surface-variant">Regex Pattern</label>
+            <input type="text" id="arg-pattern" value="[^a-zA-Z0-9@._-]" class="bg-surface text-on-surface text-body-md font-data-cell rounded-lg px-space-md py-2 outline-none focus:ring-2 focus:ring-primary border-0">
+          </div>
+          <div class="flex flex-col gap-space-xs">
+            <label class="text-body-sm text-on-surface-variant">Replacement String</label>
+            <input type="text" id="arg-replacement" value="" class="bg-surface text-on-surface text-body-md font-data-cell rounded-lg px-space-md py-2 outline-none focus:ring-2 focus:ring-primary border-0">
+          </div>
+        `;
+      } else if (type === 'date') {
+        html = `
+          <div class="flex flex-col gap-space-xs">
+            <label class="text-body-sm text-on-surface-variant">Target Format</label>
+            <select id="arg-date-format" class="bg-surface text-on-surface text-body-md rounded-lg px-space-md py-2 outline-none focus:ring-2 focus:ring-primary border-0">
+              <option value="YYYY-MM-DD">YYYY-MM-DD (ISO)</option>
+              <option value="MM/DD/YYYY">MM/DD/YYYY (US)</option>
+              <option value="DD-MM-YYYY">DD-MM-YYYY (EU)</option>
+            </select>
+          </div>
+        `;
+      } else if (type === 'case') {
+        html = `
+          <div class="flex flex-col gap-space-xs">
+            <label class="text-body-sm text-on-surface-variant">Transformation Mode</label>
+            <select id="arg-case-mode" class="bg-surface text-on-surface text-body-md rounded-lg px-space-md py-2 outline-none focus:ring-2 focus:ring-primary border-0">
+              <option value="capitalize">Capitalize First Letter</option>
+              <option value="upper">UPPERCASE</option>
+              <option value="lower">lowercase</option>
+            </select>
+          </div>
+        `;
+      } else if (type === 'formula') {
+        html = `
+          <div class="flex flex-col gap-space-xs">
+            <label class="text-body-sm text-on-surface-variant">JavaScript Expression</label>
+            <input type="text" id="arg-formula" value="row.price * row.qty" class="bg-surface text-on-surface text-body-md font-data-cell rounded-lg px-space-md py-2 outline-none focus:ring-2 focus:ring-primary border-0">
+          </div>
+        `;
+      } else if (type === 'outlier') {
+        html = `
+          <div class="flex flex-col gap-space-xs">
+            <label class="text-body-sm text-on-surface-variant">Threshold (Z-Score)</label>
+            <input type="number" id="arg-zscore" value="3.0" step="0.1" class="bg-surface text-on-surface text-body-md font-data-cell rounded-lg px-space-md py-2 outline-none focus:ring-2 focus:ring-primary border-0">
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function addOperation(e) {
+      e.preventDefault();
+      const field = document.getElementById('op-field').value;
+      const type = document.getElementById('op-type').value;
+      
+      const list = document.getElementById('pipeline-list');
+      const count = list.children.length + 1;
+      
+      const item = document.createElement('div');
+      item.className = 'bg-surface-container-low p-space-md rounded-xl flex items-center justify-between gap-space-md hover:bg-surface-container-high transition-all group';
+      item.innerHTML = `
+        <div class="flex items-center gap-space-md min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center font-data-cell text-on-surface-variant text-xs">${count}</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-space-xs">
+              <span class="font-headline-sm text-on-surface text-sm">${type.toUpperCase()} Operation</span>
+              <span class="text-[10px] font-data-cell bg-secondary-container/40 text-secondary px-1.5 py-0.5 rounded">col: ${field}</span>
+            </div>
+            <p class="text-body-sm text-on-surface-variant truncate">Configured successfully via Recipe Builder</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-space-xs opacity-80 group-hover:opacity-100 transition-opacity">
+          <button onclick="moveStep(${count}, 'up')" class="p-1.5 rounded hover:bg-surface text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[16px]">arrow_upward</span></button>
+          <button onclick="moveStep(${count}, 'down')" class="p-1.5 rounded hover:bg-surface text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[16px]">arrow_downward</span></button>
+          <button onclick="removeStep(${count})" class="p-1.5 rounded hover:bg-surface text-error hover:text-on-error-container"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+        </div>
+      `;
+      list.appendChild(item);
+    }
+
+    function removeStep(id) {
+      event.target.closest('.group').remove();
+    }
+
+    function clearPipeline() {
+      document.getElementById('pipeline-list').innerHTML = '';
+    }
+
+    function runPipelineSimulation() {
+      alert('Pipeline execution simulated successfully! Processed 45,000 rows with 0 errors.');
+    }
+
+    function applyPreset(name) {
+      alert(`Applied preset: '${name.toUpperCase()}' recipe successfully loaded into active pipeline.`);
+    }
+
+    function openPresetModal() {
+      alert('Opening full preset library modal dialog...');
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-space-xl"><div class="max-w-7xl mx-auto px-gutter text-center text-on-surface-variant text-body-sm">© 2024 DataCleanse. High-performance browser-based CSV toolkit.</div></footer></body></html>
